@@ -13,18 +13,17 @@ const words = [];
 const form = document.querySelector("#add-form");
 const wordList = document.querySelector("#word-list");
 const koreanInput = document.querySelector("#korean");
-const japaneseInput = document.querySelector("japanese");
+const meaningInput = document.querySelector("#meaning");
 
 const patterns = {
   ko: /^[\p{Script=Hangul}\s\p{N}\p{P}~]+$/u,
-  ja: /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Latin}\p{Script=Hangul}ー\s\p{N}\p{P}~]+$/u,
-  en: /^[\p{Script=Latin}\s\p{N}\p{P}~]+$/u,
+  meaning: /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Latin}\p{Script=Hangul}ー\s\p{N}\p{P}~]+$/u,
+  ]
 };
 
 const languageNames = {
     ko: "ハングル",
-    ja: "日本語(ひらがな・カタカナ・漢字・アルファベット・ハングル)",
-    en: "アルファベット",
+    meaning: "日本語・英語・ハングル",
 };
 
 function watchLanguage(input, type){
@@ -42,13 +41,13 @@ function watchLanguage(input, type){
 }
 
 watchLanguage(koreanInput, "ko");
-watchLanguage(japaneseInput, "ja");
+watchLanguage(meaningInput, "meaning");
 
 function render() {
     wordList.innerHTML = "";
     words.forEach((w) => {
         const li = document.createElement("li");
-        li.textContent = `${w.korean}(${w.japanese}) ${w.pos}`;
+        li.textContent = `${w.korean}(${w.meaning}) ${w.pos}`;
         wordList.appendChild(li);
     });
 }
@@ -57,7 +56,7 @@ form.addEventListener("submit", (event) => {
     event.preventDefault();
     const word = {
         korean: koreanInput.value.trim(),
-        japanese: japaneseInput.value.trim(),
+        meaning: meaningInput.value.trim(),
         pos: document.querySelector("#pos").value,
     };
     words.push(word);
