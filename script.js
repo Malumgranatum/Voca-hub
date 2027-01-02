@@ -18,7 +18,6 @@ const meaningInput = document.querySelector("#meaning");
 const patterns = {
   ko: /^[\p{Script=Hangul}\s\p{N}\p{P}~]+$/u,
   meaning: /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Latin}\p{Script=Hangul}ー\s\p{N}\p{P}~]+$/u,
-  ]
 };
 
 const languageNames = {
