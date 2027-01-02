@@ -11,7 +11,38 @@ buttons.forEach((b) => {
 
 const words = [];
 const form = document.querySelector("#add-form");
-const wordList = document.querySelector('#word-list');
+const wordList = document.querySelector("#word-list");
+const koreanInput = document.querySelector("#korean");
+const japaneseInput = document.querySelector("japanese");
+
+const patterns = {
+  ko: /^[\p{Script=Hangul}\s\p{N}\p{P}~]+$/u,
+  ja: /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Latin}\p{Script=Hangul}ー\s\p{N}\p{P}~]+$/u,
+  en: /^[\p{Script=Latin}\s\p{N}\p{P}~]+$/u,
+};
+
+const languageNames = {
+    ko: "ハングル",
+    ja: "日本語(ひらがな・カタカナ・漢字・アルファベット・ハングル)",
+    en: "アルファベット",
+};
+
+function watchLanguage(input, type){
+    const check = () => {
+        const ok = input.value === "" || patterns[type].test(input.value);
+        const message = ok ? "" : `${languageNames[type]}で入力してください`;
+        input.setCustomValidity(message);
+        input.nextElementSibling.textContent = message;
+    };
+    input.addEventListener("input", (event) => {
+        if (!event.isComposing) check();
+    });
+    input.addEventListener("compositioned", check);
+    input.addEventListener("change", check);
+}
+
+watchLanguage(koreanInput, "ko");
+watchLanguage(japaneseInput, "ja");
 
 function render() {
     wordList.innerHTML = "";
@@ -25,8 +56,8 @@ function render() {
 form.addEventListener("submit", (event) => {
     event.preventDefault();
     const word = {
-        korean: document.querySelector("#korean").value.trim(),
-        japanese: document.querySelector("#japanese").value.trim(),
+        korean: koreanInput.value.trim(),
+        japanese: japaneseInput.value.trim(),
         pos: document.querySelector("#pos").value,
     };
     words.push(word);

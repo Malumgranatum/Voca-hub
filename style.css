@@ -38,3 +38,9 @@ form button {
     padding: 12px;
     font-size: 16px;
 }
+.error {
+    display: block;
+    color: #c00;
+    font-size: 14px;
+    min-height: 1.2em;
+}
